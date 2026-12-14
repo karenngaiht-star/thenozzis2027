@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megan &amp; Nathan</title>
+<meta name="description" content="Megan &amp; Nathan. The formal invitation and wedding particulars will be made available here in due course.">
+<!-- Keeps the page out of Google search results. Delete this line if you want it to be findable. -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Megan &amp; Nathan">
+<meta property="og:description" content="The formal invitation and wedding particulars will be made available here in due course.">
+<meta name="theme-color" content="#FEFAEF">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/oldmoney-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oldmoney-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Old Money";src:url("fonts/oldmoney-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Old Money";src:url("fonts/oldmoney-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Old Money Script";src:url("fonts/oldmoney-script.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --cream:#FEFAEF;
+  --burgundy:#6D2435;
+  --ink:#111111;
+  --stretch:2.6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream)}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+.page{
+  min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:18vh 16px 9vh;
+  font-family:"Old Money",Georgia,serif;color:var(--burgundy);
+}
+
+/* Monogram + names */
+.masthead{display:flex;flex-direction:column;align-items:center;gap:10px}
+.monogram{width:clamp(84px,9.5vw,136px);height:auto;display:block}
+.names{
+  margin:0 0 -0.34em;
+  font-family:"Old Money Script","Old Money",serif;font-weight:400;
+  font-size:clamp(46px,7.2vw,104px);line-height:1.25;
+  color:var(--burgundy);text-align:center;white-space:nowrap;
+}
+
+/* Countdown */
+.countdown{
+  flex-grow:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:22px;padding:48px 0;
+}
+.lead{
+  margin:-0.15em 0 0;font-style:italic;
+  font-size:clamp(22px,2.2vw,32px);letter-spacing:.02em;color:var(--ink);
+}
+.rule{width:44px;height:1px;background:var(--burgundy);opacity:.45}
+.timer{display:flex;align-items:flex-start;justify-content:center;gap:clamp(8px,2vw,32px)}
+.divider{width:1px;height:clamp(34px,3.6vw,52px);margin-top:4px;background:var(--ink);opacity:.25}
+.unit{display:flex;flex-direction:column;align-items:center;gap:12px;width:clamp(68px,8vw,116px)}
+.num{font-size:clamp(34px,4vw,58px);line-height:1;letter-spacing:.04em;color:var(--ink)}
+.label{
+  display:inline-block;transform:scaleX(var(--stretch));transform-origin:center;
+  font-size:clamp(8px,.75vw,11px);line-height:1.2;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink);
+}
+
+/* Footer note */
+.note{
+  margin:-0.52em 0 0;width:100%;
+  font-size:clamp(9px,1.05vw,15px);line-height:1.75;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink);text-align:center;
+}
+.note span{
+  display:inline-block;max-width:calc((100vw - 32px) / var(--stretch));
+  transform:scaleX(var(--stretch));transform-origin:center;
+}
+
+/* Gentle fade-in once fonts are ready */
+.page{opacity:0;transition:opacity .9s ease}
+.page.ready{opacity:1}
+@media (prefers-reduced-motion:reduce){.page{transition:none}}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="page" id="page">
+
+  <header class="masthead">
+    <img class="monogram" src="images/monogram.png" alt="M and N monogram" width="439" height="291">
+    <h1 class="names">Megan &amp; Nathan</h1>
+  </header>
+
+  <section class="countdown" aria-labelledby="lead">
+    <p class="lead" id="lead">until we say I do</p>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="timer" role="timer" aria-live="off">
+      <div class="unit"><span class="num" data-unit="days">0</span><span class="label" data-label="days">Days</span></div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="unit"><span class="num" data-unit="hours">00</span><span class="label">Hours</span></div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="unit"><span class="num" data-unit="minutes">00</span><span class="label">Minutes</span></div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="unit"><span class="num" data-unit="seconds">00</span><span class="label">Seconds</span></div>
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+  </section>
+
+  <p class="note"><span>The formal invitation and wedding particulars will be made available here in due course.<br>Kindly revisit this page upon receipt of your invitation.</span></p>
+
+</main>
+
+<script>
+/* ============================================================
+   WEDDING DATE AND TIME: change this one line.
+   Format: YYYY-MM-DDTHH:MM:SS, followed by the UK offset:
+   +01:00 in British Summer Time (late March to late October),
+   +00:00 in winter. This keeps the countdown correct for
+   guests in any time zone.
+   ============================================================ */
+var WEDDING = "2027-06-19T14:00:00+01:00";
+
+(function () {
+  var target = new Date(WEDDING).getTime();
+  var el = {};
+  ["days", "hours", "minutes", "seconds"].forEach(function (k) {
+    el[k] = document.querySelector('[data-unit="' + k + '"]');
+  });
+  var dayLabel = document.querySelector('[data-label="days"]');
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var h = Math.floor(s / 3600);  s -= h * 3600;
+    var m = Math.floor(s / 60);    s -= m * 60;
+    el.days.textContent = d;
+    el.hours.textContent = pad(h);
+    el.minutes.textContent = pad(m);
+    el.seconds.textContent = pad(s);
+    dayLabel.textContent = d === 1 ? "Day" : "Days";
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  var page = document.getElementById("page");
+  var show = function () { page.classList.add("ready"); };
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(show);
+    setTimeout(show, 1500);
+  } else { show(); }
+})();
+</script>
+</body>
+</html>
