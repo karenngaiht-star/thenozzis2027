@@ -114,15 +114,38 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 <script>
 /* ============================================================
    WEDDING DATE AND TIME: change this one line.
-   Format: YYYY-MM-DDTHH:MM:SS, followed by the UK offset:
-   +01:00 in British Summer Time (late March to late October),
-   +00:00 in winter. This keeps the countdown correct for
-   guests in any time zone.
+   Format: YYYY-MM-DDTHH:MM:SS, followed by the US Central offset:
+   -05:00 in Central Daylight Time (mid-March to early November),
+   -06:00 in Central Standard Time (winter). This keeps the
+   countdown correct for guests in any time zone.
+   Currently: 14 August 2027, 2pm US Central time (ceremony).
    ============================================================ */
-var WEDDING = "2027-06-19T14:00:00+01:00";
+var WEDDING = "2027-08-14T14:00:00-05:00";
 
 (function () {
   var target = new Date(WEDDING).getTime();
+
+  /* Real time: the page asks its own web server for the current
+     time (every server stamps its replies with the exact time), so
+     the countdown is right even if a guest's phone or computer
+     clock is wrong. If that check fails, it falls back to the
+     device clock. It re-checks when someone returns to the tab. */
+  var offset = 0;
+  function sync() {
+    if (!window.fetch) return;
+    var sent = Date.now();
+    fetch(location.href.split("#")[0], { method: "HEAD", cache: "no-store" })
+      .then(function (r) {
+        var d = r.headers.get("date");
+        if (!d) return;
+        var received = Date.now();
+        var server = new Date(d).getTime() + 500; /* header is to the whole second */
+        if (!isNaN(server)) offset = server - (sent + received) / 2;
+        tick();
+      })
+      .catch(function () {});
+  }
+  function now() { return Date.now() + offset; }
   var el = {};
   ["days", "hours", "minutes", "seconds"].forEach(function (k) {
     el[k] = document.querySelector('[data-unit="' + k + '"]');
@@ -130,7 +153,7 @@ var WEDDING = "2027-06-19T14:00:00+01:00";
   var dayLabel = document.querySelector('[data-label="days"]');
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function tick() {
-    var s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    var s = Math.max(0, Math.floor((target - now()) / 1000));
     var d = Math.floor(s / 86400); s -= d * 86400;
     var h = Math.floor(s / 3600);  s -= h * 3600;
     var m = Math.floor(s / 60);    s -= m * 60;
@@ -141,7 +164,11 @@ var WEDDING = "2027-06-19T14:00:00+01:00";
     dayLabel.textContent = d === 1 ? "Day" : "Days";
   }
   tick();
-  setInterval(tick, 1000);
+  sync();
+  setInterval(tick, 250); /* checks 4x a second so the seconds turn over crisply */
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) sync();
+  });
 
   var page = document.getElementById("page");
   var show = function () { page.classList.add("ready"); };
