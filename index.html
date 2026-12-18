@@ -29,82 +29,94 @@
 html,body{margin:0;background:var(--cream)}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 
-/* Layout: equal space above the monogram and below the footnote. Between
-   them, the countdown and the hotel section share the middle of the page
-   with equal gaps above, between and below them.
-   The small negative margins trim each line of text to its visible ink,
-   so the spacing is measured from the letters themselves. */
+/* Layout: a fixed composition taken from the Illustrator layout.
+   1 --p = one pixel of that layout (6125 x 3334), scaled to fit the screen.
+   The two large gaps (names to countdown, "until we say I do" to the hotel
+   lines) stretch on taller screens, so the page always fills the window. */
 .page{
+  --p:min(calc(100vw / 6125), calc(100vh / 3334));
+  --monoW:calc(271 * var(--p));
+  --namesF:calc(234.6 * var(--p));
+  --numF:calc(217 * var(--p));
+  --unitW:calc(400 * var(--p));
+  --unitGap:calc(164 * var(--p));
+  --numLabelGap:calc(48.6 * var(--p));
+  --labelF:calc(45 * var(--p));
+  --leadF:calc(133 * var(--p));
+  --hotelF:calc(52.5 * var(--p));
+  --btnF:calc(49 * var(--p));
+  --footF:calc(42 * var(--p));
+  --padTop:calc(315 * var(--p));
+  --padBottom:calc(281.7 * var(--p));
+  --monoToNames:calc(33 * var(--p));
+  --gapA:calc(532.5 * var(--p));
+  --labelToLead:calc(109 * var(--p));
+  --gapB:calc(515.3 * var(--p));
+  --hotelToBtn:calc(80.3 * var(--p));
+  --btnToFoot:calc(126 * var(--p));
   min-height:100vh;min-height:100svh;
   display:flex;flex-direction:column;align-items:center;
-  padding:clamp(48px,10vh,120px) 16px;
+  padding:var(--padTop) 16px var(--padBottom);
   font-family:"Old Money",Georgia,serif;color:var(--burgundy);
 }
+.spacer-a{flex:571 0 var(--gapA)}
+.spacer-b{flex:549 0 var(--gapB)}
 
 /* Monogram + names */
-.masthead{display:flex;flex-direction:column;align-items:center;gap:10px}
-.monogram{width:clamp(72px,min(8vw,11vh),120px);height:auto;display:block}
+.masthead{display:flex;flex-direction:column;align-items:center}
+.monogram{width:var(--monoW);height:auto;display:block}
 .names{
-  margin:0 0 -0.05em;
+  margin:var(--monoToNames) 0 0;
   font-family:"Old Money Script","Old Money",serif;font-weight:400;
-  font-size:clamp(42px,min(6.2vw,9.5vh),92px);line-height:1.25;
+  font-size:var(--namesF);line-height:1.25;
   color:var(--burgundy);text-align:center;white-space:nowrap;
   transform:translateX(0.04em); /* optical centring of the script */
 }
 
-/* Middle of the page: countdown, then hotel */
-.middle{
-  --space:clamp(40px,9vh,110px);
-  flex-grow:1;width:100%;
-  display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
-  gap:var(--space);padding:var(--space) 0;
-}
-
 /* Countdown */
-.countdown{--num:clamp(32px,min(3.8vw,6.6vh),56px);display:flex;flex-direction:column;align-items:center}
-.timer{display:flex;align-items:stretch;justify-content:center;gap:clamp(8px,2vw,32px);margin-top:calc(var(--num) * -0.15)}
-.divider{width:1px;margin-top:calc(var(--num) * 0.15);background:var(--ink);opacity:.25}
-.unit{display:flex;flex-direction:column;align-items:center;gap:12px;width:clamp(68px,8vw,116px)}
-.num{font-size:var(--num);line-height:1;letter-spacing:.04em;color:var(--ink)}
+.countdown{display:flex;flex-direction:column;align-items:center}
+.timer{display:flex;align-items:stretch;justify-content:center;gap:var(--unitGap)}
+.divider{width:1px;margin:calc(var(--numF) * 0.15) 0 calc(var(--labelF) * 0.31);background:var(--ink);opacity:.25}
+.unit{display:flex;flex-direction:column;align-items:center;gap:var(--numLabelGap);width:var(--unitW)}
+.num{font-size:var(--numF);line-height:1;letter-spacing:.04em;color:var(--ink)}
 .label{
   display:inline-block;transform:scaleX(var(--stretch));transform-origin:center;
-  font-size:clamp(8px,.75vw,11px);line-height:1.2;letter-spacing:.06em;margin-bottom:-0.55em;
+  font-size:var(--labelF);line-height:1.2;letter-spacing:.06em;
   text-transform:uppercase;color:var(--ink);
 }
 .lead{
-  margin:calc(clamp(24px,min(2.6vw,4.4vh),40px) - 0.15em) 0 -0.11em;font-style:italic;
-  font-size:clamp(22px,min(2.2vw,4vh),32px);letter-spacing:.02em;color:var(--ink);
+  margin:var(--labelToLead) 0 0;font-style:italic;line-height:1;
+  font-size:var(--leadF);letter-spacing:.02em;color:var(--ink);
 }
 
-/* Stretched capitals used for the hotel lines and the footnote */
+/* Stretched lines used for the hotel text and the footnote */
 .caps{
   margin:0;width:100%;display:flex;justify-content:center;
-  line-height:1.75;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--ink);text-align:center;
+  line-height:1.75;color:var(--ink);text-align:center;
 }
 .caps .t{
-  display:block;margin:-0.54em 0 -0.6em;
+  display:block;
   max-width:calc((100vw - 32px) / var(--stretch));
   transform:scaleX(var(--stretch));transform-origin:center;
 }
 
 /* Hotel */
 .hotel{width:100%;display:flex;flex-direction:column;align-items:center}
-.hotel .caps{font-size:clamp(9px,min(.86vw,1.62vh),13px)}
+.hotel-text{font-size:var(--hotelF);letter-spacing:.06em;text-transform:uppercase}
 
 /* Footnote */
-.note{font-size:clamp(9px,min(1vw,1.9vh),14px);text-transform:none;letter-spacing:.04em}
+.note{margin-top:var(--btnToFoot);font-size:var(--footF);letter-spacing:.04em}
 
 /* Booking button: burgundy with cream lettering, stretched like the rest
    of the type. A soft sheen passes across it every few seconds to draw
    the eye; it stops on hover and for anyone who prefers reduced motion. */
-.book{display:flex;justify-content:center;text-decoration:none;margin-top:clamp(18px,min(1.8vw,3.4vh),28px);text-transform:uppercase}
+.book{display:flex;justify-content:center;text-decoration:none;margin-top:var(--hotelToBtn);text-transform:uppercase}
 .btn{
   position:relative;overflow:hidden;display:inline-block;
   transform:scaleX(var(--stretch));transform-origin:center;
-  padding:clamp(10px,min(.9vw,1.7vh),14px) 1.1em;
+  padding:calc(55 * var(--p)) 1.1em;
   background:var(--burgundy);color:var(--cream);
-  font-size:clamp(9px,min(.8vw,1.52vh),12px);line-height:1;letter-spacing:.08em;white-space:nowrap;
+  font-size:var(--btnF);line-height:1;letter-spacing:.08em;white-space:nowrap;
   transition:background-color .35s ease;
 }
 .btn::after{
@@ -119,6 +131,20 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .book:focus-visible{outline:none}
 .book:focus-visible .btn{outline:1px solid var(--burgundy);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.btn::after{animation:none}}
+
+/* Phones: the desktop proportions would make the text too small, so the
+   sizes are set directly while keeping the same grouping and rhythm. */
+@media (max-width:700px){
+  .page{
+    --monoW:76px;--namesF:44px;
+    --numF:34px;--unitW:clamp(60px,19vw,78px);--unitGap:8px;--numLabelGap:10px;--labelF:8px;
+    --leadF:22px;--hotelF:9px;--btnF:9px;--footF:9px;
+    --padTop:11vh;--padBottom:10vh;
+    --monoToNames:8px;--gapA:64px;--labelToLead:18px;--gapB:60px;
+    --hotelToBtn:16px;--btnToFoot:22px;
+  }
+  .btn{padding:12px 1.1em}
+}
 
 /* Gentle fade-in once fonts are ready */
 .page{opacity:0;transition:opacity .9s ease}
@@ -135,29 +161,28 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     <h1 class="names">Megan &amp; Nathan</h1>
   </header>
 
-  <div class="middle">
+  <div class="spacer-a" aria-hidden="true"></div>
 
-    <section class="countdown" aria-labelledby="lead">
-      <div class="timer" role="timer" aria-live="off">
-        <div class="unit"><span class="num" data-unit="days">0</span><span class="label" data-label="days">Days</span></div>
-        <div class="divider" aria-hidden="true"></div>
-        <div class="unit"><span class="num" data-unit="hours">00</span><span class="label">Hours</span></div>
-        <div class="divider" aria-hidden="true"></div>
-        <div class="unit"><span class="num" data-unit="minutes">00</span><span class="label">Minutes</span></div>
-        <div class="divider" aria-hidden="true"></div>
-        <div class="unit"><span class="num" data-unit="seconds">00</span><span class="label">Seconds</span></div>
-      </div>
-      <p class="lead" id="lead">until we say I do</p>
-    </section>
+  <section class="countdown" aria-labelledby="lead">
+    <div class="timer" role="timer" aria-live="off">
+      <div class="unit"><span class="num" data-unit="days">0</span><span class="label" data-label="days">Days</span></div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="unit"><span class="num" data-unit="hours">00</span><span class="label">Hours</span></div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="unit"><span class="num" data-unit="minutes">00</span><span class="label">Minutes</span></div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="unit"><span class="num" data-unit="seconds">00</span><span class="label">Seconds</span></div>
+    </div>
+    <p class="lead" id="lead">until we say I do</p>
+  </section>
 
-    <section class="hotel" aria-label="Hotel accommodation">
-      <p class="caps"><span class="t">A block of rooms has been reserved at Hotel Indigo Naperville Riverwalk,<br>with a preferred rate for our guests.</span></p>
-      <a class="book" href="https://www.ihg.com/redirect?path=asearch&amp;brandCode=IN&amp;localeCode=en&amp;regionCode=1&amp;hotelCode=CHINS&amp;checkInDate=13&amp;checkInMonthYear=072027&amp;checkOutDate=15&amp;checkOutMonthYear=072027&amp;rateCode=6CBARC&amp;_PMID=99801505&amp;GPC=NZI&amp;cn=no&amp;adjustMonth=false&amp;showApp=true&amp;monthIndex=00" target="_blank" rel="noopener"><span class="btn">Reserve your room</span></a>
-    </section>
+  <div class="spacer-b" aria-hidden="true"></div>
 
-  </div>
-
-  <footer class="caps note"><span class="t">Kindly revisit this page upon receipt of your invitation for the full wedding particulars.</span></footer>
+  <section class="hotel" aria-label="Hotel accommodation">
+    <p class="caps hotel-text"><span class="t">A block of rooms has been reserved at Hotel Indigo Naperville Riverwalk,<br>with a preferred rate for our guests.</span></p>
+    <a class="book" href="https://www.ihg.com/redirect?path=asearch&amp;brandCode=IN&amp;localeCode=en&amp;regionCode=1&amp;hotelCode=CHINS&amp;checkInDate=13&amp;checkInMonthYear=072027&amp;checkOutDate=15&amp;checkOutMonthYear=072027&amp;rateCode=6CBARC&amp;_PMID=99801505&amp;GPC=NZI&amp;cn=no&amp;adjustMonth=false&amp;showApp=true&amp;monthIndex=00" target="_blank" rel="noopener"><span class="btn">Reserve your room</span></a>
+    <footer class="caps note"><span class="t">Kindly revisit this page upon receipt of your invitation for the full wedding particulars.</span></footer>
+  </section>
 
 </main>
 
