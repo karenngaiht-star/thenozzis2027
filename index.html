@@ -29,8 +29,9 @@
 html,body{margin:0;background:var(--cream)}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 
-/* Layout: equal space above the monogram and below the footer, and the
-   countdown centred so the gap above it matches the gap below it.
+/* Layout: equal space above the monogram and below the footnote. Between
+   them, the countdown and the hotel section share the middle of the page
+   with equal gaps above, between and below them.
    The small negative margins trim each line of text to its visible ink,
    so the spacing is measured from the letters themselves. */
 .page{
@@ -51,12 +52,16 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   transform:translateX(0.04em); /* optical centring of the script */
 }
 
-/* Countdown */
-.countdown{
-  --num:clamp(34px,4vw,58px);
-  flex-grow:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:48px 0;
+/* Middle of the page: countdown, then hotel */
+.middle{
+  --space:clamp(44px,6vh,72px);
+  flex-grow:1;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+  gap:var(--space);padding:var(--space) 0;
 }
+
+/* Countdown */
+.countdown{--num:clamp(34px,4vw,58px);display:flex;flex-direction:column;align-items:center}
 .timer{display:flex;align-items:stretch;justify-content:center;gap:clamp(8px,2vw,32px);margin-top:calc(var(--num) * -0.15)}
 .divider{width:1px;margin-top:calc(var(--num) * 0.15);background:var(--ink);opacity:.25}
 .unit{display:flex;flex-direction:column;align-items:center;gap:12px;width:clamp(68px,8vw,116px)}
@@ -68,20 +73,52 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 }
 .lead{
   margin:calc(clamp(32px,3.4vw,48px) - 0.15em) 0 -0.11em;font-style:italic;
-  font-size:clamp(22px,2.2vw,32px);letter-spacing:.02em;color:var(--ink);
+  font-size:clamp(30px,3.2vw,46px);letter-spacing:.01em;color:var(--ink);
 }
 
-/* Footer note */
-.note{
+/* Stretched capitals used for the hotel lines and the footnote */
+.caps{
   margin:0;width:100%;display:flex;justify-content:center;
-  font-size:clamp(9px,1.05vw,15px);line-height:1.75;letter-spacing:.06em;
+  line-height:1.75;letter-spacing:.06em;
   text-transform:uppercase;color:var(--ink);text-align:center;
 }
-.note span{
+.caps .t{
   display:block;margin:-0.54em 0 -0.6em;
   max-width:calc((100vw - 32px) / var(--stretch));
   transform:scaleX(var(--stretch));transform-origin:center;
 }
+
+/* Hotel */
+.hotel{width:100%;display:flex;flex-direction:column;align-items:center}
+.hotel .caps{font-size:clamp(10px,1.15vw,16px)}
+
+/* Footnote */
+.note{font-size:clamp(8px,.9vw,13px)}
+
+/* Booking button: burgundy with cream lettering, stretched like the rest
+   of the type. A soft sheen passes across it every few seconds to draw
+   the eye; it stops on hover and for anyone who prefers reduced motion. */
+.book{display:flex;justify-content:center;text-decoration:none;margin-top:clamp(24px,2.4vw,34px);text-transform:uppercase}
+.btn{
+  position:relative;overflow:hidden;display:inline-block;
+  transform:scaleX(var(--stretch));transform-origin:center;
+  padding:clamp(13px,1.15vw,17px) 1.1em;
+  background:var(--burgundy);color:var(--cream);
+  font-size:clamp(10px,1.05vw,15px);line-height:1;letter-spacing:.08em;white-space:nowrap;
+  transition:background-color .35s ease;
+}
+.btn::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent 35%,rgba(254,250,239,.22) 50%,transparent 65%);
+  transform:translateX(-130%);
+  animation:sheen 5.5s ease-in-out 1.5s infinite;
+}
+@keyframes sheen{0%{transform:translateX(-130%)}24%,100%{transform:translateX(130%)}}
+.book:hover .btn,.book:focus-visible .btn{background:#4A1824}
+.book:hover .btn::after{animation:none}
+.book:focus-visible{outline:none}
+.book:focus-visible .btn{outline:1px solid var(--burgundy);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn::after{animation:none}}
 
 /* Gentle fade-in once fonts are ready */
 .page{opacity:0;transition:opacity .9s ease}
@@ -98,20 +135,29 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
     <h1 class="names">Megan &amp; Nathan</h1>
   </header>
 
-  <section class="countdown" aria-labelledby="lead">
-    <div class="timer" role="timer" aria-live="off">
-      <div class="unit"><span class="num" data-unit="days">0</span><span class="label" data-label="days">Days</span></div>
-      <div class="divider" aria-hidden="true"></div>
-      <div class="unit"><span class="num" data-unit="hours">00</span><span class="label">Hours</span></div>
-      <div class="divider" aria-hidden="true"></div>
-      <div class="unit"><span class="num" data-unit="minutes">00</span><span class="label">Minutes</span></div>
-      <div class="divider" aria-hidden="true"></div>
-      <div class="unit"><span class="num" data-unit="seconds">00</span><span class="label">Seconds</span></div>
-    </div>
-    <p class="lead" id="lead">until we say I do</p>
-  </section>
+  <div class="middle">
 
-  <p class="note"><span>The formal invitation and wedding particulars will be made available here in due course.<br>Kindly revisit this page upon receipt of your invitation.</span></p>
+    <section class="countdown" aria-labelledby="lead">
+      <div class="timer" role="timer" aria-live="off">
+        <div class="unit"><span class="num" data-unit="days">0</span><span class="label" data-label="days">Days</span></div>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="unit"><span class="num" data-unit="hours">00</span><span class="label">Hours</span></div>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="unit"><span class="num" data-unit="minutes">00</span><span class="label">Minutes</span></div>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="unit"><span class="num" data-unit="seconds">00</span><span class="label">Seconds</span></div>
+      </div>
+      <p class="lead" id="lead">until we say I do</p>
+    </section>
+
+    <section class="hotel" aria-label="Hotel accommodation">
+      <p class="caps"><span class="t">A block of rooms has been reserved at Hotel Indigo Naperville Riverwalk,<br>with a preferred rate for our guests.</span></p>
+      <a class="book" href="https://www.ihg.com/redirect?path=asearch&amp;brandCode=IN&amp;localeCode=en&amp;regionCode=1&amp;hotelCode=CHINS&amp;checkInDate=13&amp;checkInMonthYear=072027&amp;checkOutDate=15&amp;checkOutMonthYear=072027&amp;rateCode=6CBARC&amp;_PMID=99801505&amp;GPC=NZI&amp;cn=no&amp;adjustMonth=false&amp;showApp=true&amp;monthIndex=00" target="_blank" rel="noopener"><span class="btn">Reserve your room</span></a>
+    </section>
+
+  </div>
+
+  <footer class="caps note"><span class="t">Kindly revisit this page upon receipt of your invitation for the full wedding particulars.</span></footer>
 
 </main>
 
@@ -122,9 +168,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
    -05:00 in Central Daylight Time (mid-March to early November),
    -06:00 in Central Standard Time (winter). This keeps the
    countdown correct for guests in any time zone.
-   Currently: 14 August 2027, 2pm US Central time (ceremony).
+   Currently: 14 August 2027, 4pm US Central time (ceremony).
    ============================================================ */
-var WEDDING = "2027-08-14T14:00:00-05:00";
+var WEDDING = "2027-08-14T16:00:00-05:00";
 
 (function () {
   var target = new Date(WEDDING).getTime();
