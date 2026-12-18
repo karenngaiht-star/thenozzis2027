@@ -90,7 +90,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 
 /* Hotel */
 .hotel{width:100%;display:flex;flex-direction:column;align-items:center}
-.hotel .caps{font-size:clamp(10px,min(1vw,1.9vh),15px)}
+.hotel .caps{font-size:clamp(9px,min(.86vw,1.62vh),13px)}
 
 /* Footnote */
 .note{font-size:clamp(9px,min(1vw,1.9vh),14px);text-transform:none;letter-spacing:.04em}
@@ -98,13 +98,13 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 /* Booking button: burgundy with cream lettering, stretched like the rest
    of the type. A soft sheen passes across it every few seconds to draw
    the eye; it stops on hover and for anyone who prefers reduced motion. */
-.book{display:flex;justify-content:center;text-decoration:none;margin-top:clamp(22px,min(2.2vw,4vh),32px);text-transform:uppercase}
+.book{display:flex;justify-content:center;text-decoration:none;margin-top:clamp(18px,min(1.8vw,3.4vh),28px);text-transform:uppercase}
 .btn{
   position:relative;overflow:hidden;display:inline-block;
   transform:scaleX(var(--stretch));transform-origin:center;
-  padding:clamp(11px,min(1.05vw,2vh),16px) 1.1em;
+  padding:clamp(10px,min(.9vw,1.7vh),14px) 1.1em;
   background:var(--burgundy);color:var(--cream);
-  font-size:clamp(10px,min(.95vw,1.8vh),14px);line-height:1;letter-spacing:.08em;white-space:nowrap;
+  font-size:clamp(9px,min(.8vw,1.52vh),12px);line-height:1;letter-spacing:.08em;white-space:nowrap;
   transition:background-color .35s ease;
 }
 .btn::after{
